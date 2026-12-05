@@ -301,7 +301,7 @@ function settingsFull(){
  '<details><summary>🎨 المظهر والبيانات</summary><div><div class="sw"><span>الوضع '+(S.theme==='dark'?'الليلي':'النهاري')+'</span><button class="g" onclick="S.theme=S.theme===\'dark\'?\'light\':\'dark\';save();theme();render()">تبديل</button></div><div class="row" style="margin-top:8px"><button class="g" onclick="clearFavs()">مسح المفضلة</button><button class="g" onclick="clearCart()">تفريغ السلة</button></div><button class="g w" style="margin-top:8px" onclick="share()">🔗 مشاركة التطبيق</button>'+(dip?'<button class="w" style="margin-top:8px" onclick="inst()">📲 ثبّت التطبيق على الشاشة</button>':'')+'</div></details>'+
  '<div class="tag" style="text-align:center;margin:14px 0">SPIDER CENTER · الإصدار 2.0</div>';
 }
-var REPO='abasspider1991/SPIDER-',FILE='products.json',TK='spider_owner_token';
+var REPO=/\.github\.io$/.test(location.hostname)&&location.pathname.split('/')[1]?location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1]:'abasspider1991/SPIDER-MAN',FILE='products.json',TK='spider_owner_token';
 function token(){try{return localStorage.getItem(TK)||''}catch(e){return ''}}
 function gh(path,opt){opt=opt||{};opt.cache='no-store';opt.headers=Object.assign({Authorization:'Bearer '+token(),Accept:'application/vnd.github+json'},opt.headers||{});return fetch('https://api.github.com/repos/'+REPO+path,opt)}
 function applyData(d){if(!d||!Array.isArray(d.products))return;S.products=d.products;if(d.cats)S.cats=d.cats;if(d.banners)S.banners=d.banners;save();refresh()}
